@@ -1,0 +1,19 @@
+{
+  "name": "Charlotte · Curso de Francês",
+  "short_name": "Charlotte",
+  "description": "Curso de francês conversacional com a Charlotte (IA): videochamada realista, legendas PT+FR e correções.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1020",
+  "theme_color": "#ff5e87",
+  "icons": [
+    {
+      "src": "assets/charlotte.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

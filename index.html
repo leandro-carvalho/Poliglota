@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Charlotte · Curso de Francês Conversacional</title>
+<meta name="theme-color" content="#ff5e87" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="assets/charlotte.png" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<div id="app" class="call">
+  <header class="topbar">
+    <div class="who">
+      <div class="ava" id="miniAva"></div>
+      <div>
+        <div class="name">Charlotte <span class="dotlive">● AO VIVO</span></div>
+        <div class="sub" id="roleBadge">Modo: Sozinho</div>
+      </div>
+    </div>
+    <div class="timer" id="timer">00:00</div>
+    <div class="actions">
+      <button id="btnCast" class="ghost" title="Espelhar na TV">📺 TV</button>
+      <button id="btnSettings" class="ghost" title="Configurações">⚙️</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="video" id="video">
+      <img id="charlotte" src="assets/charlotte.png" alt="Charlotte" />
+      <video id="charlotteVideo" class="video-el" hidden playsinline></video>
+      <div class="ring" id="ring"></div>
+      <div class="wave" id="wave"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="live">AO VIVO</div>
+      <div class="subs">
+        <div class="fr" id="subFr">Bonjour !</div>
+        <div class="pt" id="subPt"></div>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <div class="tabs">
+        <button class="tab active" data-mode="course">📚 Curso</button>
+        <button class="tab" data-mode="free">💬 Bate-papo</button>
+      </div>
+      <div id="lessonBox" class="box">
+        <label>Lição</label>
+        <select id="lessonSel"></select>
+        <div class="progress" id="progress"></div>
+      </div>
+      <div class="box">
+        <label>O que você disse</label>
+        <div id="youSaid" class="you">—</div>
+      </div>
+      <div class="box corr" id="corrBox" hidden>
+        <label>✅ Correção da Charlotte</label>
+        <div id="corrFr" class="corrFr"></div>
+        <div id="corrPt" class="corrPt"></div>
+      </div>
+      <div class="box hint">
+        <label>Sua vez</label>
+        <div id="task" class="task">Escolha uma lição para começar.</div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="controls">
+    <button id="btnMic" class="mic">🎤 Falar</button>
+    <span id="micStatus" class="micStatus"></span>
+    <input id="typeInput" class="type" placeholder="…ou digite em francês e aperte Enter" />
+    <button id="btnNext" class="next">Próximo ▶</button>
+  </footer>
+</div>
+
+<!-- Espelhar na TV -->
+<div id="castOverlay" class="overlay" hidden>
+  <div class="card">
+    <h2>📺 Espelhar na TV (Chromecast)</h2>
+    <ol>
+      <li>Deixe esta aba em <b>tela cheia</b> (botão abaixo).</li>
+      <li>No <b>Chrome</b> do seu computador, clique nos <b>3 pontinhos ⋮</b> (canto superior direito) → <b>Transmitir</b>.</li>
+      <li>Escolha seu <b>Chromecast</b> e selecione <b>"Transmitir aba"</b>.</li>
+      <li>Volte para esta aba. A Charlotte aparece na TV como uma videochamada real.</li>
+    </ol>
+    <p class="muted">Abra este link em uma <b>aba normal do Chrome</b> (não dentro de outro app) e permita o <b>microfone</b> (ícone 🎤 na barra). Dica: use o <b>celular</b> como microfone (⚙️ → "Microfone no celular") para andar pela sala enquanto fala com ela.</p>
+    <div class="row">
+      <button id="btnFull" class="primary">Tela cheia</button>
+      <button id="btnCastClose" class="ghost">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Configurações -->
+<div id="settingsOverlay" class="overlay" hidden>
+  <div class="card">
+    <h2>⚙️ Configurações</h2>
+    <div class="field">
+      <label>Como usar</label>
+      <select id="roleSel">
+        <option value="solo">🖥️ Sozinho (microfone deste aparelho)</option>
+        <option value="display">📺 Tela / TV (este aparelho espelha; celular é o microfone)</option>
+        <option value="mic">📱 Microfone no celular (manda o áudio pra Tela)</option>
+      </select>
+    </div>
+    <div id="roomRow" class="field" hidden>
+      <label>Código da sala</label>
+      <div id="roomCode" class="code">----</div>
+      <input id="roomInput" placeholder="digite o código da Tela" hidden />
+    </div>
+    <div class="field">
+      <label>Voz da Charlotte</label>
+      <select id="voiceSel"></select>
+    </div>
+    <div class="field checks">
+      <label><input type="checkbox" id="chkPt" checked /> Mostrar legenda em português</label>
+      <label><input type="checkbox" id="chkSpeakPt" /> Charlotte também fala a tradução</label>
+    </div>
+    <div class="field">
+      <label>Idioma de reconhecimento da sua voz</label>
+      <select id="sttLang">
+        <option value="fr-FR">Francês (recomendado — responda em francês)</option>
+        <option value="pt-BR">Português (se você preferir responder em PT)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Vídeo real da Charlotte — opcional (D-ID)</label>
+      <input id="didKey" type="password" placeholder="cole sua chave da D-ID para ela falar de verdade" />
+      <input id="didSrc" class="mt" placeholder="URL da imagem dela (deixe em branco p/ usar a foto atual)" />
+    </div>
+    <div class="field">
+      <label>Chave de IA (bate-papo livre)</label>
+      <input id="apiKey" type="password" placeholder="opcional: cole sua OPENAI ou ANTHROPIC API key" />
+    </div>
+    <div class="row">
+      <button id="btnInstall" class="ghost">📲 Instalar no celular</button>
+      <button id="btnSaveSettings" class="primary">Salvar</button>
+      <button id="btnSettingsClose" class="ghost">Fechar</button>
+    </div>
+    <p class="muted" id="settingsNote"></p>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/course.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "charlotte-french-course",
+  "version": "1.0.0",
+  "description": "Curso de francês conversacional com a Charlotte (IA): videochamada realista, legendas PT+FR, correções e espelhamento Chromecast.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}
